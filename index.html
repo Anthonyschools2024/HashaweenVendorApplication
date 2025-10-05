@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Hashaween Vendor Application</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom Styles -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0c0a09;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        .font-creepster {
+            font-family: 'Creepster', cursive;
+        }
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            opacity: 0.7;
+        }
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+            background: radial-gradient(circle, rgba(12,10,9,0.7) 0%, rgba(12,10,9,0.95) 70%, #0c0a09 100%);
+        }
+        .text-glow-orange {
+            text-shadow: 0 0 8px rgba(249, 115, 22, 0.8), 0 0 20px rgba(234, 88, 12, 0.6);
+        }
+        .text-glow-purple {
+            text-shadow: 0 0 8px rgba(168, 85, 247, 0.8), 0 0 20px rgba(147, 51, 234, 0.6);
+        }
+        .card-haunted {
+            background-color: rgba(30, 27, 27, 0.7);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        .card-haunted:hover {
+            border-color: rgba(249, 115, 22, 0.7);
+            transform: translateY(-5px);
+        }
+        .form-input {
+            background-color: rgba(12, 10, 9, 0.8);
+            border: 1px solid rgba(168, 85, 247, 0.4);
+            transition: all 0.3s ease;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: rgba(249, 115, 22, 0.9);
+            box-shadow: 0 0 10px rgba(249, 115, 22, 0.5);
+        }
+        .btn-spooky {
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(249, 115, 22, 0.5), inset 0 0 5px rgba(249, 115, 22, 0.3);
+        }
+        .btn-spooky:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 0 20px rgba(249, 115, 22, 0.8), inset 0 0 10px rgba(249, 115, 22, 0.5);
+        }
+        .scroll-fade {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .scroll-fade.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <canvas id="bg-canvas"></canvas>
+
+    <div class="content-wrapper min-h-screen flex flex-col">
+        <header class="text-center p-8 pt-16 md:pt-24">
+            <div class="scroll-fade">
+                <h1 class="font-creepster text-5xl md:text-7xl lg:text-8xl text-orange-500 text-glow-orange tracking-wider">
+                    Vendor Application
+                </h1>
+                <h2 class="font-creepster text-2xl md:text-3xl text-slate-300 text-glow-purple tracking-wide mt-2">
+                    Join Our Macabre Market
+                </h2>
+            </div>
+        </header>
+
+        <main class="py-12 px-4 sm:px-6 lg:px-8 flex-grow">
+            <!-- Event Summary -->
+            <section class="max-w-4xl mx-auto mb-16 scroll-fade">
+                <div class="card-haunted p-8 rounded-xl">
+                    <h3 class="font-creepster text-4xl text-purple-400 text-glow-purple mb-4 text-center">Event Overview</h3>
+                    <p class="text-lg text-slate-300 leading-relaxed text-center mb-6">
+                        The Hashaween Costume Contest is a gathering of ghouls and ghosts on the hollow night of creeps and spooks! This event features a top-tier costume contest and live music from the champions of the "Resistance Jam: Battle of the Bands." We are looking for vendors who specialize in dark trinkets, mysterious wares, and creepy crafts to create a truly immersive market for our guests.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+                        <div>
+                            <p class="font-bold text-lime-400 text-xl">Date</p>
+                            <p class="text-slate-200">October 16th</p>
+                        </div>
+                        <div>
+                            <p class="font-bold text-lime-400 text-xl">Location</p>
+                            <p class="text-slate-200">Boman Twin Event Center</p>
+                        </div>
+                        <div>
+                            <p class="font-bold text-lime-400 text-xl">Expected Guests</p>
+                            <p class="text-slate-200">60-80 Attendees</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Vendor Details -->
+            <section class="max-w-4xl mx-auto mb-16 scroll-fade">
+                 <h3 class="font-creepster text-4xl text-orange-500 text-glow-orange mb-6 text-center">Your Cursed Stall</h3>
+                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                    <div class="card-haunted p-6 rounded-lg">
+                        <p class="font-bold text-purple-300 text-2xl">10x10</p>
+                        <p class="text-slate-400">Booth Space</p>
+                    </div>
+                     <div class="card-haunted p-6 rounded-lg">
+                        <p class="font-bold text-purple-300 text-2xl">$30</p>
+                        <p class="text-slate-400">Rental Fee</p>
+                    </div>
+                     <div class="card-haunted p-6 rounded-lg">
+                        <p class="font-bold text-purple-300 text-2xl">7:00 PM</p>
+                        <p class="text-slate-400">Vendor Setup Time</p>
+                    </div>
+                 </div>
+            </section>
+
+            <!-- Application Form -->
+            <section class="max-w-2xl mx-auto scroll-fade">
+                <div class="card-haunted p-8 rounded-xl">
+                    <h3 class="font-creepster text-4xl text-lime-400 mb-6 text-center">Summon Your Application</h3>
+                    <p class="text-center text-slate-400 mb-6">Fill out the form below to apply. An A.E.S. representative will contact you within 24 hours to finalize your dark pact.</p>
+                    <!-- 
+                        IMPORTANT: Replace "https://formspree.io/f/your-unique-id" with your actual Formspree form endpoint URL.
+                    -->
+                    <form action="https://formspree.io/f/mgvnzawj" method="POST" class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-purple-300 mb-1">Full Name</label>
+                            <input type="text" name="name" id="name" required class="form-input w-full rounded-md p-3 text-slate-200">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-purple-300 mb-1">Email Address</label>
+                            <input type="email" name="email" id="email" required class="form-input w-full rounded-md p-3 text-slate-200">
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-purple-300 mb-1">Phone Number</label>
+                            <input type="tel" name="phone" id="phone" required class="form-input w-full rounded-md p-3 text-slate-200">
+                        </div>
+                        <div>
+                            <label for="wares_info" class="block text-sm font-medium text-purple-300 mb-1">Describe Your Wares & Crafts</label>
+                            <textarea name="wares_info" id="wares_info" rows="6" maxlength="1500" required class="form-input w-full rounded-md p-3 text-slate-200"></textarea>
+                            <p id="char-count" class="text-right text-xs text-slate-500 mt-1">0 / 1500 characters</p>
+                        </div>
+                        <div>
+                            <button type="submit" class="btn-spooky w-full bg-orange-600 text-white font-bold text-lg text-center py-3 rounded-lg">
+                                Send Your Phantasm
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <footer class="text-center py-8 mt-16 border-t border-gray-800">
+            <p class="text-slate-500">&copy; 2025 Hashaween. All vendor spirits welcome.</p>
+        </footer>
+    </div>
+
+    <!-- Three.js -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.163.0/build/three.module.js"
+            }
+        }
+    </script>
+    <script type="module">
+        import * as THREE from 'three';
+
+        // --- Re-using the same 3D background from the main event page ---
+        let scene, camera, renderer;
+        const pumpkins = [];
+        
+        function init3D() {
+            scene = new THREE.Scene();
+            scene.fog = new THREE.FogExp2(0x0c0a09, 0.03);
+            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = 50;
+            renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('bg-canvas'), alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+
+            const ambientLight = new THREE.AmbientLight(0x404040, 2);
+            scene.add(ambientLight);
+            const directionalLight = new THREE.DirectionalLight(0xffffff, 0.5);
+            directionalLight.position.set(50, 50, 50);
+            scene.add(directionalLight);
+
+            const pumpkinMaterial = new THREE.MeshStandardMaterial({
+                color: 0xff7500, emissive: 0xaa5500, roughness: 0.6, metalness: 0.2
+            });
+            const stemMaterial = new THREE.MeshStandardMaterial({ color: 0x006400 });
+
+            for (let i = 0; i < 20; i++) {
+                const pumpkinGroup = new THREE.Group();
+                const pumpkinBody = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 16), pumpkinMaterial);
+                pumpkinBody.scale.y = 0.8;
+                const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.2, 0.5, 8), stemMaterial);
+                stem.position.y = 0.7;
+                pumpkinGroup.add(pumpkinBody);
+                pumpkinGroup.add(stem);
+
+                pumpkinGroup.position.set((Math.random() - 0.5) * 150, (Math.random() - 0.5) * 100, (Math.random() - 0.5) * 100);
+                pumpkinGroup.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
+                const scale = Math.random() * 2 + 1;
+                pumpkinGroup.scale.set(scale, scale, scale);
+                pumpkinGroup.userData.velocity = new THREE.Vector3(0, Math.random() * 0.01 + 0.005, 0);
+                pumpkinGroup.userData.rotationSpeed = new THREE.Vector3((Math.random() - 0.5) * 0.01, (Math.random() - 0.5) * 0.01, (Math.random() - 0.5) * 0.01);
+                pumpkins.push(pumpkinGroup);
+                scene.add(pumpkinGroup);
+            }
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            }, false);
+            animate3D();
+        }
+
+        function animate3D() {
+            requestAnimationFrame(animate3D);
+            pumpkins.forEach(p => {
+                p.position.add(p.userData.velocity);
+                p.rotation.x += p.userData.rotationSpeed.x;
+                p.rotation.y += p.userData.rotationSpeed.y;
+                p.rotation.z += p.userData.rotationSpeed.z;
+                if (p.position.y > 75) p.position.y = -75;
+            });
+            renderer.render(scene, camera);
+        }
+
+        // --- Standard JavaScript for UI ---
+        
+        // Scroll Fade-in Logic
+        function handleScrollFade() {
+            const fadeElems = document.querySelectorAll('.scroll-fade');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            fadeElems.forEach(elem => observer.observe(elem));
+        }
+
+        // Character Counter for Textarea
+        function handleCharCount() {
+            const textarea = document.getElementById('wares_info');
+            const charCount = document.getElementById('char-count');
+            textarea.addEventListener('input', () => {
+                const count = textarea.value.length;
+                charCount.textContent = `${count} / 1500 characters`;
+            });
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            init3D();
+            handleScrollFade();
+            handleCharCount();
+            
+            // Initial fade-in for the header
+            setTimeout(() => {
+                const firstElement = document.querySelector('.scroll-fade');
+                if (firstElement) firstElement.classList.add('visible');
+            }, 100);
+        });
+    </script>
+</body>
+</html>
+
+
